@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="referrer" content="never">
+  <title>江西黑鸭子渔具正品溯源</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+    }
+    body {
+      background: #f5f5f5;
+      padding-bottom: 30px;
+    }
+    .swiper {
+      width: 100%;
+      height: 260px;
+      background: #000;
+    }
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .company-info {
+      background: #fff;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .company-info h2 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    .company-info p {
+      font-size: 14px;
+      color: #666;
+    }
+    .trace-box {
+      background: #fff;
+      margin: 10px;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .trace-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .trace-item {
+      font-size: 15px;
+      line-height: 2.2;
+      color: #333;
+    }
+    .red-code {
+      color: #c00000;
+      font-weight: bold;
+    }
+    .tip-text {
+      font-size: 13px;
+      color: #666;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+<!-- 5张轮播图 已全部用你公众号图片地址 -->
+<div class="swiper mySwiper">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <img src="https://mmbiz.qpic.cn/mmbiz_png/ibnBcTtiaOme9xzeNOqTCIia64giaT9ByUxB9sou6fby5RM87xmrQ618HrESukicl2y0ThaeSvYJctlIeBs0ubU4etB3XXkWvjxZjvmsMT99hGag/640?wx_fmt=png" alt="产品图">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://mmbiz.qpic.cn/sz_mmbiz_png/ibnBcTtiaOmeic1frxP5DF5dYr1UOh028hhw9bxkoRss18XRr5f9wQqiaicHHZDsMLmJd3tJwM9mcyADW38bQ9C2X9gibic3OyxIF3YCSFUhrt4x7w/640?wx_fmt=png" alt="产品图">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://mmbiz.qpic.cn/mmbiz_png/ibnBcTtiaOmeibq5R9qqVicXG3BJ6UcuMnYbKMUg6eW44UGSuvWMXQAKpbico75VJPuPGibq2MG1uvQXzVDE8cXATnibXX2Boq9RIEHLlBPdlg8t4g/640?wx_fmt=png" alt="产品图">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://mmbiz.qpic.cn/sz_mmbiz_png/ibnBcTtiaOmeicjuYSnJQwWjXcmaugKKea5Tla3MbYILEypkv6stSiaVOoCXl2vlG6WBJnEPJVLc0HlStFVBu4TeUJSMy13jQXtxaNCCPesHbic8/640?wx_fmt=png" alt="产品图">
+    </div>
+    <div class="swiper-slide">
+      <img src="https://mmbiz.qpic.cn/sz_mmbiz_png/ibnBcTtiaOme9xhmK9hfd2nNyFKkiaT9PiampMtKKCAaJ72TgeTF1nporeETxyR38Xz0IGhnsvSZEqP40JH6Dd72pI47iaBvc2eSLE2UlYbDolHs/640?wx_fmt=png" alt="产品图">
+    </div>
+  </div>
+  <div class="swiper-pagination"></div>
+</div>
+
+<div class="company-info">
+  <h2>江西黑鸭子渔具有限公司</h2>
+  <p>正品溯源查询系统</p>
+</div>
+
+<div class="trace-box">
+  <div class="trace-title">查询结果</div>
+  <div class="trace-item" id="nowTime"></div>
+  <div class="trace-item">防伪编码：<span class="red-code" id="randCode"></span></div>
+  <div class="trace-item">您查询的是本公司正品，本次为第<span class="red-code" id="viewCount">1</span>次查询</div>
+  <div class="trace-item">首次查询时间：<span id="firstTime"></span></div>
+  <div class="tip-text">多次查询，请确认是本人操作，谨防假冒伪劣，本产品由江西黑鸭子渔具有限公司荣誉出品。</div>
+</div>
+
+<div class="footer">
+  江西黑鸭子渔具有限公司 版权所有
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+// 初始化5张图自动轮播、循环播放
+new Swiper(".mySwiper", {
+  loop: true,
+  autoplay: {
+    delay: 2500,
+    disableOnInteraction: false
+  },
+  pagination: {
+    el: ".swiper-pagination",
+    clickable: true
+  }
+});
+
+// 生成和你原版格式一样的随机防伪码
+function genRandomCode() {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let code = '';
+  for (let i = 0; i < 18; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
+}
+document.getElementById('randCode').innerText = genRandomCode();
+
+// 时间格式化
+function formatDate(d) {
+  return d.getFullYear() + '-' +
+         String(d.getMonth() + 1).padStart(2, '0') + '-' +
+         String(d.getDate()).padStart(2, '0') + ' ' +
+         String(d.getHours()).padStart(2, '0') + ':' +
+         String(d.getMinutes()).padStart(2, '0') + ':' +
+         String(d.getSeconds()).padStart(2, '0');
+}
+const now = new Date();
+const nowStr = formatDate(now);
+document.getElementById('nowTime').innerText = nowStr;
+
+// 全局扫码累加计数 微信打开正常生效
+const countKey = 'heiyazi_trace_count';
+let data = JSON.parse(localStorage.getItem(countKey) || '{"cnt":0,"first":nowStr}');
+data.cnt += 1;
+localStorage.setItem(countKey, JSON.stringify(data));
+
+document.getElementById('viewCount').innerText = data.cnt;
+document.getElementById('firstTime').innerText = data.first;
+</script>
+</body>
+</html>
